@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bucket Storage - Sistem Penyimpanan Cloud Akademik</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Kiri -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>Bucket Storage</h1>
+        <button id="btn-create-bucket" class="btn btn-primary btn-full">Buat bucket</button>
+      </div>
+
+      <ul id="bucket-list" class="bucket-list"></ul>
+
+      <div class="sidebar-footer">
+        <span id="storage-summary">Total terpakai: 0 B di 5 bucket</span>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb" id="breadcrumb">
+          <span id="current-bucket-title" class="bucket-title">bucket-akademik</span>
+        </div>
+
+        <div class="actions">
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="Cari nama..."
+          />
+          <button id="btn-new-folder" class="btn btn-outline">Folder baru</button>
+          <button id="btn-upload-file" class="btn btn-primary">Unggah file</button>
+          <button id="btn-delete-bucket" class="btn btn-danger-outline">Hapus bucket</button>
+          <input
+            type="file"
+            id="file-input"
+            accept=".pdf,.docx,.xlsx,.jpg,.jpeg"
+            multiple
+            hidden
+          />
+        </div>
+      </header>
+
+      <!-- Area Drag & Drop -->
+      <div id="drop-zone" class="drop-zone">
+        <p>Seret file ke sini untuk mengunggah ke <strong id="drop-target-path">bucket-akademik/</strong></p>
+        <small>Format yang didukung: PDF, DOCX, XLSX, JPG</small>
+      </div>
+
+      <!-- Daftar Folder & File -->
+      <section id="content-area" class="content-area">
+        <div id="empty-state" class="empty-state">
+          Folder ini kosong. Unggah file atau buat folder baru.
+        </div>
+        <table id="items-table" class="items-table hidden">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Tipe</th>
+              <th>Ukuran</th>
+              <th>Tanggal Unggah</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="items-tbody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Buat Bucket / Folder -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="modal-title">Buat Bucket Baru</h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <input type="text" id="modal-input" class="modal-input" placeholder="Masukkan nama..." />
+      <div class="modal-actions">
+        <button id="modal-cancel" class="btn btn-outline">Batal</button>
+        <button id="modal-confirm" class="btn btn-primary">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
